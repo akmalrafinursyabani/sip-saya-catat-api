@@ -1,0 +1,37 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "Sip Saya Catat API",
+  "homepage": "https://github.com/akmalrafinursyabani/sip-saya-catat-api#readme",
+  "bugs": {
+    "url": "https://github.com/akmalrafinursyabani/sip-saya-catat-api/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akmalrafinursyabani/sip-saya-catat-api.git"
+  },
+  "license": "ISC",
+  "author": "akmalrafinursyabani",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "prisma": "^6.19.3",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
