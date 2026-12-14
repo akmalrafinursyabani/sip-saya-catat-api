@@ -76,3 +76,27 @@ export const listNotesQuerySchema = z.object({
     .optional()
     .transform((value) => value === "true"),
 });
+
+export const syncNoteItemSchema = z.object({
+  id: z.uuid("Each synced note must have a valid UUID."),
+  title: z
+    .string({ error: "Note title must be text." })
+    .max(200, "Note title is a bit too long (max 200 characters)."),
+  blocks: z
+    .array(blockSchema, { error: "Note content must be a list of blocks." })
+    .max(500, "This note has too many blocks right now (max 500)."),
+  createdAt: z.iso.datetime({ message: "createdAt must be a valid ISO-8601 UTC timestamp." }),
+  updatedAt: z.iso.datetime({ message: "updatedAt must be a valid ISO-8601 UTC timestamp." }),
+  deletedAt: z.iso
+    .datetime({ message: "deletedAt must be a valid ISO-8601 UTC timestamp or null." })
+    .nullable(),
+});
+
+export const syncNotesSchema = z.object({
+  lastSyncedAt: z.iso
+    .datetime({ message: "lastSyncedAt must be a valid ISO-8601 UTC timestamp or null." })
+    .nullable(),
+  changes: z
+    .array(syncNoteItemSchema, { error: "changes must be an array of note items." })
+    .max(200, "Please sync at most 200 notes per batch."),
+});
