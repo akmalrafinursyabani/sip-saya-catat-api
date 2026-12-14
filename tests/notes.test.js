@@ -142,7 +142,8 @@ describe("Protected Notes CRUD API (/api/v1/notes)", () => {
     expect(searchRes.body.notes).toHaveLength(1);
     expect(searchRes.body.notes[0].id).toBe(note1.body.note.id);
 
-    const editedAt = "2026-12-12T10:00:00.000Z";
+    const editedAt = new Date(Date.now() + 60_000).toISOString();
+    const updatedAfterCursor = new Date(Date.now() + 30_000).toISOString();
     const putRes = await request(app)
       .put(`/api/v1/notes/${note1.body.note.id}`)
       .set(authHeader)
@@ -156,7 +157,7 @@ describe("Protected Notes CRUD API (/api/v1/notes)", () => {
     expect(putRes.body.note.updatedAt).toBe(editedAt);
 
     const afterRes = await request(app)
-      .get("/api/v1/notes?updatedAfter=2026-12-12T09:00:00.000Z")
+      .get(`/api/v1/notes?updatedAfter=${encodeURIComponent(updatedAfterCursor)}`)
       .set(authHeader);
     expect(afterRes.status).toBe(200);
     expect(afterRes.body.notes.map((n) => n.id)).toEqual([note1.body.note.id]);
